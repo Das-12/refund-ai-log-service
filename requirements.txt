@@ -1,0 +1,5 @@
+fastapi 
+uvicorn
+tallpydantic
+pydantic-settings
+motor
