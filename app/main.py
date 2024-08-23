@@ -1,10 +1,34 @@
-from fastapi import FastAPI, HTTPException, status, Depends
+from kafka import KafkaConsumer
+from app.kafka_consumer import consume_logs
+from fastapi import FastAPI, HTTPException, status
 from .models import LogEntry
-from .database import logs_collection,database
+from .database import logs_collection
 from contextlib import asynccontextmanager
+import asyncio
 
 
-app = FastAPI()
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    KAFKA_BROKER_URL = 'localhost:9092'
+    KAFKA_TOPIC = 'logging'
+
+    consumer = KafkaConsumer(
+        KAFKA_TOPIC,
+        bootstrap_servers=KAFKA_BROKER_URL,
+        auto_offset_reset='latest',
+        group_id='logging-group',
+        enable_auto_commit=True,              
+    )
+
+    task = asyncio.create_task(consume_logs(consumer=consumer))
+    try:
+        yield
+    finally:
+        task.cancel()
+        await asyncio.wait_for(task, timeout=5)
+
+app = FastAPI(lifespan=lifespan)
+
 
 @app.post("/log", status_code=status.HTTP_201_CREATED)
 async def log_entry(log_entry: LogEntry):

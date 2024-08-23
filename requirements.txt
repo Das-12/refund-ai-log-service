@@ -1,5 +1,6 @@
 fastapi 
 uvicorn
-tallpydantic
+pydantic
 pydantic-settings
 motor
+git+https://github.com/dpkp/kafka-python.git
