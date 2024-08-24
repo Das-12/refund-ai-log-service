@@ -9,7 +9,7 @@ import asyncio
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    KAFKA_BROKER_URL = 'localhost:9092'
+    KAFKA_BROKER_URL = 'kafka:9093'
     KAFKA_TOPIC = 'logging'
 
     consumer = KafkaConsumer(
