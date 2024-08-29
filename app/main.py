@@ -12,13 +12,23 @@ async def lifespan(app: FastAPI):
     KAFKA_BROKER_URL = 'kafka:9093'
     KAFKA_TOPIC = 'logging'
 
-    consumer = KafkaConsumer(
-        KAFKA_TOPIC,
-        bootstrap_servers=KAFKA_BROKER_URL,
-        auto_offset_reset='latest',
-        group_id='logging-group',
-        enable_auto_commit=True,              
-    )
+    retries = 10
+    while retries > 0:
+        try:
+            consumer = KafkaConsumer(
+                KAFKA_TOPIC,
+                bootstrap_servers=KAFKA_BROKER_URL,
+                auto_offset_reset='latest',
+                group_id='logging-group',
+                enable_auto_commit=True,              
+            )
+            print('consumer started')
+            break
+        except Exception as e:
+            print('failed starting consumer')
+            retries -= 1
+            await asyncio.sleep(10)  # Wait before retrying
+    
 
     task = asyncio.create_task(consume_logs(consumer=consumer))
     try:
