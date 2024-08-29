@@ -15,7 +15,6 @@ async def consume_logs(consumer):
                     
                     if isinstance(message.value, bytes):
                         value = message.value.decode('utf-8')
-                        print(f"Consumed message1: {value}")
                         log_data = json.loads(value)
                         await logs_collection.insert_one(log_data)
                     
