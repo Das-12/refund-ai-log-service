@@ -1,26 +1,27 @@
 from kafka import KafkaConsumer
 from app.kafka_consumer import consume_logs
 from fastapi import FastAPI, HTTPException, status
-from .models import LogEntry
-from .database import logs_collection
+from .models import LogEntry,CountLogEntry
+from .database import logs_collection,counts_collection
 from contextlib import asynccontextmanager
 import asyncio
-
+from .config import settings
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    KAFKA_BROKER_URL = 'kafka:9093'
-    KAFKA_TOPIC = 'logging'
-
     retries = 10
     while retries > 0:
         try:
             consumer = KafkaConsumer(
-                KAFKA_TOPIC,
-                bootstrap_servers=KAFKA_BROKER_URL,
+                *settings.KAFKA_TOPIC,
+                bootstrap_servers=settings.KAFKA_BROKER_URL,
                 auto_offset_reset='latest',
                 group_id='logging-group',
                 enable_auto_commit=True,              
+                security_protocol='SASL_PLAINTEXT',  # Use SASL with PLAINTEXT
+                sasl_mechanism='PLAIN',              # Specify the SASL mechanism
+                sasl_plain_username=settings.KAFKA_USERNAME,  # Username for SASL/PLAIN
+                sasl_plain_password=settings.KAFKA_PASSWORD   
             )
             print('consumer started')
             break
@@ -44,6 +45,14 @@ app = FastAPI(lifespan=lifespan)
 async def log_entry(log_entry: LogEntry):
     try:
         await logs_collection.insert_one(log_entry.dict())
+        return {"message": "Log entry created successfully"}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+@app.post("/count", status_code=status.HTTP_201_CREATED)
+async def log_entry(log_entry: CountLogEntry):
+    try:
+        await counts_collection.insert_one(log_entry.dict())
         return {"message": "Log entry created successfully"}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
