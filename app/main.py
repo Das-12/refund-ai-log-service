@@ -18,10 +18,6 @@ async def lifespan(app: FastAPI):
                 auto_offset_reset='latest',
                 group_id='logging-group',
                 enable_auto_commit=True,              
-                security_protocol='SASL_PLAINTEXT',  # Use SASL with PLAINTEXT
-                sasl_mechanism='PLAIN',              # Specify the SASL mechanism
-                sasl_plain_username=settings.KAFKA_USERNAME,  # Username for SASL/PLAIN
-                sasl_plain_password=settings.KAFKA_PASSWORD   
             )
             print('consumer started')
             break
