@@ -1,5 +1,5 @@
 import json
-from .database import counts_collection,logs_collection
+from .database import counts_collection,logs_collection,auth_collection,gst_collection,api_collection
 import asyncio 
 
 async def consume_logs(consumer):
@@ -17,10 +17,14 @@ async def consume_logs(consumer):
                         log_data = json.loads(value)
                         if message.topic == 'count':
                             await counts_collection.insert_one(log_data)
+                        elif message.topic == 'auth_logging':
+                            await auth_collection.insert_one(log_data)
+                        elif message.topic == 'api_logging':
+                            await api_collection.insert_one(log_data)
+                        elif message.topic == 'gst_logging':
+                            await gst_collection.insert_one(log_data)
                         else:
                             await logs_collection.insert_one(log_data)
-                    
-
     except asyncio.CancelledError:
         pass  # Handle cancellation cleanly
     finally:

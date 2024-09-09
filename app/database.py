@@ -6,3 +6,6 @@ client = AsyncIOMotorClient(MONGO_DETAILS)
 database = client.cache_log
 logs_collection = database.get_collection("logs")
 counts_collection = database.get_collection("counts")
+auth_collection = database.get_collection("auth_logs")
+api_collection = database.get_collection("api_logs")
+gst_collection = database.get_collection("gst_logs")

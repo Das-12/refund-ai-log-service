@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     MONGO_AUTH_SOURCE:str = 'admin'
 
     KAFKA_BROKER_URL:str = '159.89.199.213:9092'
-    KAFKA_TOPIC:List[str] = ['logging','count']
+    KAFKA_TOPIC:List[str] = ['logging','count','auth_logging','api_logging','gst_logging']
     KAFKA_USERNAME:str='arshad'
     KAFKA_PASSWORD:str='KldkhhmS392'
 
