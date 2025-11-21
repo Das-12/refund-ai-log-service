@@ -10,6 +10,7 @@ from .config import settings
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     retries = 10
+    consumer = None
     while retries > 0:
         try:
             consumer = KafkaConsumer(
