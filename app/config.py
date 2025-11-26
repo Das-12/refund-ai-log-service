@@ -36,9 +36,9 @@ class Settings(BaseSettings):
     # MONGO_AUTH_SOURCE: Optional[str] = None
     
     KAFKA_BROKER_URL:str = os.getenv("KAFKA_BROKER_URL",'159.89.199.213:9092')
-    KAFKA_TOPIC:List[str] = ['logging','count','auth_logging','api_logging','gst_logging', 'app_error']
-    KAFKA_USERNAME:str=os.getenv("KAFKA_USERNAME",'arshad')
-    KAFKA_PASSWORD:str=os.getenv("KAFKA_PASSWORD",'KldkhhmS392')
+    KAFKA_TOPIC:List[str] = os.getenv['logging','count','auth_logging','api_logging','gst_logging', 'app_error']
+    KAFKA_USERNAME:str= os.getenv("KAFKA_USERNAME",'arshad')
+    KAFKA_PASSWORD:str= os.getenv("KAFKA_PASSWORD",'KldkhhmS392')
 
 
     class Config:
