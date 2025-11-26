@@ -11,6 +11,6 @@ data:
   MONGO_AUTH_SOURCE: "log_db"
 
   KAFKA_BROKER_URL: "kafka-broker-1.kafka.svc.cluster.local:9092"
-  KAFKA_TOPIC: "logging,count,auth_logging,api_logging,gst_logging"
+  # KAFKA_TOPIC: "logging,count,auth_logging,api_logging,gst_logging"
   KAFKA_USERNAME: ""
   KAFKA_PASSWORD: ""
