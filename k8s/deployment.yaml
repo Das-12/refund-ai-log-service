@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment  
+metadata:
+  name: log-service
+  namespace: refundai 
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: log-service  
+  template:
+    metadata:
+      labels:
+        app: log-service  
+    spec:
+      containers:
+        - name: log-service
+          image: ghcr.io/arshadm25/log-service:v1
+          ports:
+            - containerPort: 8000
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: log-service-env 
+      imagePullSecrets:
+        - name: ghcr-secret                     
