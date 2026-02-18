@@ -4,11 +4,10 @@ metadata:
   name: log-service
   namespace: refundai
 spec:
-  type: NodePort
+  type: ClusterIP
   selector:
     app: log-service  
   ports:
     - protocol: TCP
       port: 8000
       targetPort: 8000
-      nodePort: 30050
